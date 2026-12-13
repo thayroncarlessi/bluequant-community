@@ -11,9 +11,11 @@
 | macOS 14 ou posterior · Apple Silicon | [**Baixar DMG · 8,4 MiB**](https://github.com/thayroncarlessi/bluequant-community/releases/download/v1.3.0-macos-beta.1/BlueQuant-Community-1.3.0-macOS-arm64-beta.1.dmg) | [SHA-256](https://github.com/thayroncarlessi/bluequant-community/releases/download/v1.3.0-macos-beta.1/BlueQuant-Community-1.3.0-macOS-arm64-beta.1.dmg.sha256) | [Guia para Mac](#macos) |
 | Windows 11 · x64 | [**Baixar ZIP · 187 MiB**](https://github.com/thayroncarlessi/bluequant-community/releases/download/v1.3.0-windows-beta.1/BlueQuant-Community-1.3.0-Windows-x64-teste.zip) | [SHA-256](https://github.com/thayroncarlessi/bluequant-community/releases/download/v1.3.0-windows-beta.1/BlueQuant-Community-1.3.0-Windows-x64-teste.zip.sha256) | [Guia para Windows](#windows) |
 
-Escolha o DMG ou ZIP da tabela. Os arquivos **Source code** gerados pelo GitHub contêm a documentação deste repositório. O modelo de IA é opcional e vem em um download separado.
+Escolha o DMG ou ZIP da tabela. Os arquivos **Source code** gerados pelo GitHub contêm os arquivos deste repositório. O modelo de IA é opcional e vem em um download separado.
 
 [Notas para Mac](https://github.com/thayroncarlessi/bluequant-community/releases/tag/v1.3.0-macos-beta.1) · [Notas para Windows](https://github.com/thayroncarlessi/bluequant-community/releases/tag/v1.3.0-windows-beta.1) · [Relatar um problema](https://github.com/thayroncarlessi/bluequant-community/issues/new)
+
+**Correções em validação** · [Veja os testes e a comparação com a Beta 1](docs/market-data.md). Os downloads acima continuam na Beta 1.
 
 ## Como testar
 
@@ -73,6 +75,8 @@ Ao [abrir uma issue](https://github.com/thayroncarlessi/bluequant-community/issu
 **BlueQuant Community is a public demo of selected features from the terminal BlueQuant uses internally.** The full terminal, private data and internal integrations remain with BlueQuant.
 
 [**Download macOS beta**](https://github.com/thayroncarlessi/bluequant-community/releases/download/v1.3.0-macos-beta.1/BlueQuant-Community-1.3.0-macOS-arm64-beta.1.dmg) · [Mac SHA-256](https://github.com/thayroncarlessi/bluequant-community/releases/download/v1.3.0-macos-beta.1/BlueQuant-Community-1.3.0-macOS-arm64-beta.1.dmg.sha256) · [**Download Windows beta**](https://github.com/thayroncarlessi/bluequant-community/releases/download/v1.3.0-windows-beta.1/BlueQuant-Community-1.3.0-Windows-x64-teste.zip) · [Windows SHA-256](https://github.com/thayroncarlessi/bluequant-community/releases/download/v1.3.0-windows-beta.1/BlueQuant-Community-1.3.0-Windows-x64-teste.zip.sha256) · [Report a problem](https://github.com/thayroncarlessi/bluequant-community/issues/new)
+
+[Review the regression tests and results](docs/market-data.md#english). The downloads above are still Beta 1.
 
 The interface is in Brazilian Portuguese. Verify the checksum before installing.
 
