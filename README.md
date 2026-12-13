@@ -11,7 +11,7 @@
 | macOS 14 ou posterior · Apple Silicon | [**Baixar DMG · 8,4 MiB**](https://github.com/thayroncarlessi/bluequant-community/releases/download/v1.3.0-macos-beta.1/BlueQuant-Community-1.3.0-macOS-arm64-beta.1.dmg) | [SHA-256](https://github.com/thayroncarlessi/bluequant-community/releases/download/v1.3.0-macos-beta.1/BlueQuant-Community-1.3.0-macOS-arm64-beta.1.dmg.sha256) | [Guia para Mac](#macos) |
 | Windows 11 · x64 | [**Baixar ZIP · 187 MiB**](https://github.com/thayroncarlessi/bluequant-community/releases/download/v1.3.0-windows-beta.1/BlueQuant-Community-1.3.0-Windows-x64-teste.zip) | [SHA-256](https://github.com/thayroncarlessi/bluequant-community/releases/download/v1.3.0-windows-beta.1/BlueQuant-Community-1.3.0-Windows-x64-teste.zip.sha256) | [Guia para Windows](#windows) |
 
-Escolha o DMG ou ZIP da tabela. Os arquivos **Source code** gerados pelo GitHub contêm a documentação deste repositório. O modelo de IA é opcional e vem em um download separado.
+Escolha o DMG ou ZIP da tabela. Os arquivos **Source code** gerados pelo GitHub contêm os arquivos deste repositório. O modelo de IA é opcional e vem em um download separado.
 
 [Notas para Mac](https://github.com/thayroncarlessi/bluequant-community/releases/tag/v1.3.0-macos-beta.1) · [Notas para Windows](https://github.com/thayroncarlessi/bluequant-community/releases/tag/v1.3.0-windows-beta.1) · [Relatar um problema](https://github.com/thayroncarlessi/bluequant-community/issues/new)
 
@@ -44,6 +44,35 @@ A conferência verifica se o arquivo corresponde à cópia publicada. Ela não c
 ```powershell
 Get-FileHash -Algorithm SHA256 .\BlueQuant-Community-1.3.0-Windows-x64-teste.zip
 ```
+
+## Laboratório aberto · Telegram e Alexa
+
+Como dois cálculos de retorno podem dar 10% e 21% para os mesmos preços? [Monte o bot e a skill da Alexa](examples/annie/README.md) para investigar a diferença. O exemplo usa dados fictícios e permite comparar o resultado com o módulo do ZIP Windows Beta 1.
+
+O mesmo código Python roda no computador para o Telegram e na AWS Lambda para a Alexa. A comparação com o terminal usa uma exportação pontual. Você pode testar cada canal separadamente.
+
+```mermaid
+flowchart TD
+    A["BlueQuant Community"] -->|Exportação opcional| B["Cálculo da Beta 1 · terminal.json"]
+    B --> C["Annie · Adaptador Python"]
+    C --> D["Bot do Telegram"]
+    C --> E["AWS Lambda"]
+    D <--> F["Chat privado"]
+    E <--> G["Amazon Alexa"]
+    G <--> H["Consulta e resposta por voz"]
+    E -. Envio opcional do exemplo .-> D
+
+    style A fill:#115293,stroke:#398CDD,color:#FFFFFF
+    style B fill:#34495E,stroke:#7693AE,color:#FFFFFF
+    style C fill:#6936AA,stroke:#A87FE1,color:#FFFFFF
+    style D fill:#006EAA,stroke:#35ACED,color:#FFFFFF
+    style E fill:#A64900,stroke:#FA9C36,color:#FFFFFF
+    style F fill:#006EAA,stroke:#35ACED,color:#FFFFFF
+    style G fill:#006B80,stroke:#42B9D0,color:#FFFFFF
+    style H fill:#17653D,stroke:#42BD79,color:#FFFFFF
+```
+
+[Ver o fluxo técnico e configurar os dois canais](examples/annie/README.md)
 
 ## Annie no seu computador
 
@@ -80,3 +109,7 @@ The interface is in Brazilian Portuguese. Verify the checksum before installing.
 - **Windows** — Extract the full ZIP on Windows 11 x64 and run **BlueQuant Community.exe**. This unsigned beta was tested under Wine. Native Windows and Vulkan testing is pending.
 
 Open **IA Local → Ativar Annie** to download a Qwen3 model for local inference. Market data and news require network access and may send search terms to external providers.
+
+### Community lab · Telegram and Alexa
+
+[Build a private Telegram bot and a Brazilian Portuguese Alexa skill](examples/annie/README.md#english) to compare two return calculations using fictional prices. This standalone example includes an optional one-time export from the Windows Beta 1 package.
