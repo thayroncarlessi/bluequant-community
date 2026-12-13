@@ -49,7 +49,30 @@ Get-FileHash -Algorithm SHA256 .\BlueQuant-Community-1.3.0-Windows-x64-teste.zip
 
 Como dois cálculos de retorno podem dar 10% e 21% para os mesmos preços? [Monte o bot e a skill da Alexa](examples/annie/README.md) para investigar a diferença. O exemplo usa dados fictícios e permite comparar o resultado com o módulo do ZIP Windows Beta 1.
 
-O laboratório roda separadamente do terminal. Você pode experimentar apenas um canal ou enviar o exemplo da Alexa para seu chat privado. O envio é opcional.
+O mesmo código Python roda no computador para o Telegram e na AWS Lambda para a Alexa. A comparação com o terminal usa uma exportação pontual. Você pode testar cada canal separadamente.
+
+```mermaid
+flowchart TD
+    A["BlueQuant Community"] -->|Exportação opcional| B["Cálculo da Beta 1 · terminal.json"]
+    B --> C["Annie · Adaptador Python"]
+    C --> D["Bot do Telegram"]
+    C --> E["AWS Lambda"]
+    D <--> F["Chat privado"]
+    E <--> G["Amazon Alexa"]
+    G <--> H["Consulta e resposta por voz"]
+    E -. Envio opcional do exemplo .-> D
+
+    style A fill:#115293,stroke:#398CDD,color:#FFFFFF
+    style B fill:#34495E,stroke:#7693AE,color:#FFFFFF
+    style C fill:#6936AA,stroke:#A87FE1,color:#FFFFFF
+    style D fill:#006EAA,stroke:#35ACED,color:#FFFFFF
+    style E fill:#A64900,stroke:#FA9C36,color:#FFFFFF
+    style F fill:#006EAA,stroke:#35ACED,color:#FFFFFF
+    style G fill:#006B80,stroke:#42B9D0,color:#FFFFFF
+    style H fill:#17653D,stroke:#42BD79,color:#FFFFFF
+```
+
+[Ver o fluxo técnico e configurar os dois canais](examples/annie/README.md)
 
 ## Annie no seu computador
 
