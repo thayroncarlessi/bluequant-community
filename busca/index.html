@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Busca de ativos · BlueQuant Community</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#080e16;--blue:#57c4ff;--amber:#ffb332;--rule:#263546;--muted:#afc2d2}
+body{margin:0;background:var(--bg);color:#f3f7fa;font:16px/1.5 system-ui,sans-serif}
+main,header{width:min(860px,91%);margin:auto}
+header,.bar,.row,.actions,.brand{display:flex;align-items:center;gap:12px}
+header,.row{justify-content:space-between;border-bottom:1px solid var(--rule)}
+header{padding:24px 0}
+.brand{font:900 20px monospace;letter-spacing:.03em;gap:7px}
+.brand b,.code{color:var(--blue)}
+small,footer,.tag{color:var(--muted)}
+.tag,small,.code,button,input{font-family:ui-monospace,Consolas,monospace}
+.tag{font-size:13px}
+h1{font-size:clamp(30px,5vw,46px);margin:clamp(32px,7vh,76px) 0 6px;letter-spacing:-.045em}
+p{margin:0 0 24px;color:var(--muted)}
+.bar{background:#03070b;border:1px solid var(--amber);padding:5px 12px}
+.bar span{color:var(--amber);font:22px monospace}
+input{width:100%;min-width:0;background:none;color:white;border:0;outline:none;font-size:18px;padding:11px 0}
+.bar:focus-within{box-shadow:0 0 0 2px #ffb33250}
+button{cursor:pointer;background:#101f2f;border:1px solid #324860;color:var(--blue);font-size:14px;padding:7px 12px}
+button:hover,button:focus-visible{border-color:var(--blue);color:#fff}
+.actions{margin:15px 0 28px;flex-wrap:wrap;gap:7px}
+#status{color:var(--amber);margin-bottom:8px;font-size:15px}
+.row{display:grid;grid-template-columns:minmax(108px,1fr) 2.6fr 1.3fr auto;padding:16px 0}
+.code{font-weight:700;font-size:17px;user-select:all}
+.row span{overflow-wrap:anywhere}
+footer{font-size:14px;margin:30px 0 50px;max-width:690px}
+#notice{color:#68e2be;min-height:1.5em;margin-top:12px;font-size:14px}
+@media(max-width:610px){.row{grid-template-columns:1fr auto;gap:4px 10px}.row button{grid-area:1/2/3/3}.row small{grid-column:1/-1}.brand{font-size:16px}header .tag{font-size:11px}.bar{gap:6px}.bar button{font-size:12px;padding:6px}.actions button{padding:6px 9px}}
+</style>
+</head>
+<body>
+<header><div class="brand">
+<svg width="36" height="26" viewBox="0 0 36 26" aria-hidden="true">
+<path stroke="#57c4ff" stroke-width="3" d="M3 9v8M8 7v12M13 5v16M23 5v16M28 7v12M33 9v8"/>
+<path stroke="#ffb332" stroke-width="3" d="M18 2v22"/><path d="M2 23L34 3" stroke="white" stroke-width="2"/></svg>
+<b>BLUE</b>QUANT</div><span class="tag">COMMUNITY / BUSCA</span></header>
+<main>
+<h1>Busca de ativos</h1>
+<p>Encontre o código pelo nome, pela sigla ou pelo ticker.</p>
+<div class="bar"><span aria-hidden="true">›</span><input id="query" aria-label="Nome ou código do ativo" placeholder="Ex. Brent ou DXY" maxlength="100" spellcheck="false" autocomplete="off" autofocus><button id="clear">Limpar</button></div>
+<div class="actions" aria-label="Exemplos">
+<button>Petróleo</button><button>Prata</button><button>XAU</button><button>DXY</button><button>APPL</button><button>B5P211</button>
+</div>
+<noscript>Ative o JavaScript para consultar o catálogo local.</noscript>
+<div id="status" role="status"></div>
+<div id="results"></div>
+<div id="notice" role="status"></div>
+<footer>Copie o símbolo para consultar no provedor de sua preferência. A busca funciona offline e não confirma cotações. A Beta 1 pode não cobrir todos os instrumentos, especialmente metais à vista.</footer>
+</main>
+<script src="ativos.js"></script>
+<script>
+'use strict'
+const field = document.querySelector('#query')
+const results = document.querySelector('#results')
+const notice = document.querySelector('#notice')
+const statusLine = document.querySelector('#status')
+const messages = {
+  choice:'Escolha o instrumento',
+  candidate:'Formato compatível com a B3. Verifique se o ativo está listado.',
+  match:'Código encontrado',
+  suggestion:'Sugestões para conferir',
+  none:'Nenhum resultado no catálogo local. Tente outro nome ou código.'
+}
+function text(tag, value) {
+  const element = document.createElement(tag)
+  element.textContent = value
+  return element
+}
+function update() {
+  const q = field.value.trim()
+  const data = BlueQuantSearch.search(q || 'Petróleo')
+  statusLine.textContent = !q ? 'Exemplo · Petróleo' :
+    q.toUpperCase() === 'APPL' ? 'Você quis dizer Apple?' : messages[data.kind]
+  results.replaceChildren()
+  notice.textContent = ''
+  for (const item of data.items) {
+    const row = document.createElement('div')
+    row.className = 'row'
+    const code = text('span',item.symbol)
+    code.className = 'code'
+    const copy = text('button','Copiar')
+    copy.setAttribute('aria-label','Copiar ' + item.symbol)
+    copy.onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(item.symbol)
+        if (row.isConnected) notice.textContent = 'Código copiado · ' + item.symbol
+      } catch {
+        if (!row.isConnected) return
+        const range = document.createRange()
+        range.selectNodeContents(code)
+        const selection = window.getSelection()
+        selection.removeAllRanges()
+        selection.addRange(range)
+        notice.textContent = 'Código selecionado. Pressione Ctrl+C ou ⌘C para copiar.'
+      }
+    }
+    row.append(code,text('span',item.name),text('small',item.market),copy)
+    results.append(row)
+  }
+}
+function fill(value) {field.value = value; update(); field.focus()}
+field.oninput = update
+field.onkeydown = event => {
+  if (event.key === 'Escape') fill('')
+  if (event.key === 'Enter') results.querySelector('button')?.focus()
+}
+document.querySelector('#clear').onclick = () => fill('')
+for (const button of document.querySelectorAll('.actions button')) button.onclick = () => fill(button.textContent)
+update()
+</script>
+</body>
+</html>
