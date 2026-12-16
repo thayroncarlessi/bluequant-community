@@ -62,6 +62,24 @@ Abaixo de 8 GB, a IA fica desativada. Reserve até 6,1 GB livres para o modelo e
 
 A IA também libera a memória após cinco minutos de inatividade. Depois do download, a inferência funciona offline. Cotações, notícias e séries econômicas consultam provedores externos que podem receber símbolos e termos de pesquisa. No Windows, a pesquisa opcional no chat envia até 240 caracteres da pergunta ao Google Notícias. Evite dados confidenciais. Confira as datas e os cálculos antes de usar os resultados.
 
+## Laboratório aberto · IA no Ubuntu via SSH
+
+Na BlueQuant, a Annie também pode consultar um modelo em um servidor Ubuntu. O Mac envia a pergunta por um túnel SSH sobre a rede privada Tailscale. O Ollama executa o modelo no servidor e devolve a resposta ao Mac.
+
+```mermaid
+flowchart LR
+    A["Mac · Annie"] -->|SSH| B["Tailscale"]
+    B --> C["Ubuntu · Ollama"]
+    C --> D["LLM · CPU / GPU"]
+    D -.->|Resposta| A
+    style A fill:#102b40,stroke:#42bbff,color:#ffffff
+    style B fill:#382b13,stroke:#f5ad38,color:#ffffff
+    style C fill:#0c392e,stroke:#39d6a0,color:#ffffff
+    style D fill:#0c392e,stroke:#39d6a0,color:#ffffff
+```
+
+[**Reproduza o fluxo no Mac ou Windows**](examples/remote-llm/README.md) com um exemplo independente em Python e dois preços fictícios. A Beta 1 continua com a Annie local e não inclui um seletor de servidor remoto.
+
 ## Contribua com os testes
 
 No Mac, verificamos a integridade do pacote e a inicialização do executável em Apple Silicon. A autorização de abertura em outros Macs depende das políticas locais. Testamos o executável Windows x64 via Wine. A validação em Windows nativo e GPUs Vulkan continua em aberto.
@@ -80,3 +98,7 @@ The interface is in Brazilian Portuguese. Verify the checksum before installing.
 - **Windows** — Extract the full ZIP on Windows 11 x64 and run **BlueQuant Community.exe**. This unsigned beta was tested under Wine. Native Windows and Vulkan testing is pending.
 
 Open **IA Local → Ativar Annie** to download a Qwen3 model for local inference. Market data and news require network access and may send search terms to external providers.
+
+### Remote inference lab · Ubuntu over SSH
+
+BlueQuant's internal Mac terminal can send an Annie request through an SSH tunnel over Tailscale to a model running on Ubuntu with Ollama. [Try the standalone Python example on macOS or Windows](examples/remote-llm/README.md#remote-inference-with-ssh-and-ollama). It uses fictional prices. Community Beta 1 still runs locally and has no remote server selector.
