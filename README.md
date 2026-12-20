@@ -6,7 +6,35 @@
 
 Na BlueQuant, a Annie registra suas previsões antes de conhecer os resultados. Depois, simulamos a mesma carteira com e sem uma revisão independente de risco. **Quando a revisão reduz as perdas, quanto do ganho conseguimos preservar?**
 
-[![Fluxo de pesquisa da Annie, da leitura do mercado à revisão das previsões](docs/annie-bluequant.svg)](docs/annie-bluequant.svg)
+```mermaid
+flowchart TD
+    A["Dados de mercado"] --> B["Annie"]
+    B --> C["Previsões e grau de confiança"]
+    C --> D["Proposta de carteira"]
+    D --> E{"Gestor de risco independente"}
+
+    E --> F["Oscilações de cada ativo"]
+    E --> G["Ativos que se movem juntos"]
+    E --> H["Concentração da carteira"]
+    E --> I["Risco de perdas extremas"]
+    E --> J["Proteção contra quedas"]
+
+    F --> K["Carteira revisada"]
+    G --> K
+    H --> K
+    I --> K
+    J --> K
+
+    K --> L["Simulação da carteira"]
+    L --> M["Registro e comparação dos resultados"]
+    M --> N["Memória de erros da Annie"]
+    N --> C
+
+    style B fill:#173b65,stroke:#58baf4,color:#ffffff
+    style E fill:#e89519,stroke:#ffbe52,color:#000000
+    style K fill:#008064,stroke:#37cda8,color:#ffffff
+    style N fill:#6238a5,stroke:#bca2ef,color:#ffffff
+```
 
 Este estudo faz parte do terminal interno da BlueQuant. A versão Community disponível para download oferece uma demonstração de outros recursos.
 
@@ -80,7 +108,7 @@ Ao [abrir uma issue](https://github.com/thayroncarlessi/bluequant-community/issu
 
 **BlueQuant Community is a public demo of selected features from the terminal BlueQuant uses internally.** The full terminal, private data and internal integrations remain with BlueQuant.
 
-[Annie’s research workflow](docs/annie-bluequant.svg) shows how we record forecasts, compare virtual portfolios with and without an independent risk review, and learn from mistakes. This study runs in BlueQuant’s internal terminal and is outside the scope of the Community beta.
+[Annie’s research workflow](#como-a-annie-testa-uma-carteira-virtual) shows how we record forecasts, compare virtual portfolios with and without an independent risk review, and learn from mistakes. This study runs in BlueQuant’s internal terminal and is outside the scope of the Community beta.
 
 [**Download macOS beta**](https://github.com/thayroncarlessi/bluequant-community/releases/download/v1.3.0-macos-beta.1/BlueQuant-Community-1.3.0-macOS-arm64-beta.1.dmg) · [Mac SHA-256](https://github.com/thayroncarlessi/bluequant-community/releases/download/v1.3.0-macos-beta.1/BlueQuant-Community-1.3.0-macOS-arm64-beta.1.dmg.sha256) · [**Download Windows beta**](https://github.com/thayroncarlessi/bluequant-community/releases/download/v1.3.0-windows-beta.1/BlueQuant-Community-1.3.0-Windows-x64-teste.zip) · [Windows SHA-256](https://github.com/thayroncarlessi/bluequant-community/releases/download/v1.3.0-windows-beta.1/BlueQuant-Community-1.3.0-Windows-x64-teste.zip.sha256) · [Report a problem](https://github.com/thayroncarlessi/bluequant-community/issues/new)
 
