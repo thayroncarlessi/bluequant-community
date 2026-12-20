@@ -2,6 +2,14 @@
 
 > **O BlueQuant Community é uma demonstração pública de parte do terminal usado pela BlueQuant.** A edição reúne exemplos de monitoramento de mercado, pesquisa quantitativa e análise com a Annie local. A versão completa, os dados privados e as integrações internas da BlueQuant ficam fora desta distribuição.
 
+## Como a Annie testa uma carteira virtual
+
+Na BlueQuant, a Annie registra suas previsões antes de conhecer os resultados. Depois, simulamos a mesma carteira com e sem uma revisão independente de risco. **Quando a revisão reduz as perdas, quanto do ganho conseguimos preservar?**
+
+[![Fluxo de pesquisa da Annie, da leitura do mercado à revisão das previsões](docs/annie-bluequant.svg)](docs/annie-bluequant.svg)
+
+Este estudo faz parte do terminal interno da BlueQuant. A versão Community disponível para download oferece uma demonstração de outros recursos.
+
 ## Downloads
 
 **Versão 1.3.0 · Beta 1 · Interface em português** · [English](#english)
@@ -71,6 +79,8 @@ Ao [abrir uma issue](https://github.com/thayroncarlessi/bluequant-community/issu
 ## English
 
 **BlueQuant Community is a public demo of selected features from the terminal BlueQuant uses internally.** The full terminal, private data and internal integrations remain with BlueQuant.
+
+[Annie’s research workflow](docs/annie-bluequant.svg) shows how we record forecasts, compare virtual portfolios with and without an independent risk review, and learn from mistakes. This study runs in BlueQuant’s internal terminal and is outside the scope of the Community beta.
 
 [**Download macOS beta**](https://github.com/thayroncarlessi/bluequant-community/releases/download/v1.3.0-macos-beta.1/BlueQuant-Community-1.3.0-macOS-arm64-beta.1.dmg) · [Mac SHA-256](https://github.com/thayroncarlessi/bluequant-community/releases/download/v1.3.0-macos-beta.1/BlueQuant-Community-1.3.0-macOS-arm64-beta.1.dmg.sha256) · [**Download Windows beta**](https://github.com/thayroncarlessi/bluequant-community/releases/download/v1.3.0-windows-beta.1/BlueQuant-Community-1.3.0-Windows-x64-teste.zip) · [Windows SHA-256](https://github.com/thayroncarlessi/bluequant-community/releases/download/v1.3.0-windows-beta.1/BlueQuant-Community-1.3.0-Windows-x64-teste.zip.sha256) · [Report a problem](https://github.com/thayroncarlessi/bluequant-community/issues/new)
 
