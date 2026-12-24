@@ -98,6 +98,16 @@ Abaixo de 8 GB, a IA fica desativada. Reserve até 6,1 GB livres para o modelo e
 
 A IA também libera a memória após cinco minutos de inatividade. Depois do download, a inferência funciona offline. Cotações, notícias e séries econômicas consultam provedores externos que podem receber símbolos e termos de pesquisa. No Windows, a pesquisa opcional no chat envia até 240 caracteres da pergunta ao Google Notícias. Evite dados confidenciais. Confira as datas e os cálculos antes de usar os resultados.
 
+## Busca de ativos
+
+Experimente a [busca offline](busca/index.html) no navegador. Aqui no GitHub, use **Code → Download ZIP**, extraia a pasta inteira e abra `busca/index.html`. Mantenha [ativos.js](busca/ativos.js) na mesma pasta. A demonstração é independente dos instaladores da Beta 1.
+
+- Digite `XAU`, `DXY`, `Brent` ou `PETR4` e copie o código.
+- Pesquise `prata` para escolher entre metal à vista e futuro. Busca por `petroleo` mostra Brent e WTI.
+- Com `APPL`, a busca sugere `AAPL` e deixa a escolha com você.
+
+O catálogo inclui 75 instrumentos. Outros códigos com formato da B3 aparecem como **não verificados**. A página não consulta preços nem confirma listagens. Para executar os [testes](tests/busca.test.cjs) com Node.js 20 ou superior, use `node --test tests/busca.test.cjs`.
+
 ## Contribua com os testes
 
 No Mac, verificamos a integridade do pacote e a inicialização do executável em Apple Silicon. A autorização de abertura em outros Macs depende das políticas locais. Testamos o executável Windows x64 via Wine. A validação em Windows nativo e GPUs Vulkan continua em aberto.
@@ -118,3 +128,7 @@ The interface is in Brazilian Portuguese. Verify the checksum before installing.
 - **Windows** — Extract the full ZIP on Windows 11 x64 and run **BlueQuant Community.exe**. This unsigned beta was tested under Wine. Native Windows and Vulkan testing is pending.
 
 Open **IA Local → Ativar Annie** to download a Qwen3 model for local inference. Market data and news require network access and may send search terms to external providers.
+
+### Offline asset search
+
+Choose **Code → Download ZIP**, extract the archive and open [busca/index.html](busca/index.html) in a browser. Try `silver`, `oil`, `XAU` or `DXY`. This standalone demo looks up symbols locally. It does not fetch quotes, verify listings or change the Beta 1 apps.
