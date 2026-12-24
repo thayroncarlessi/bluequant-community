@@ -1,6 +1,18 @@
 # BlueQuant Community
 
-> **O BlueQuant Community é uma demonstração pública de parte do terminal usado pela BlueQuant.** A edição reúne exemplos de monitoramento de mercado, pesquisa quantitativa e análise com a Annie local. A versão completa, os dados privados e as integrações internas da BlueQuant ficam fora desta distribuição.
+**Pesquisa quantitativa e tecnologia própria a serviço da gestão.** · [English](#english)
+
+Na BlueQuant, desenvolvemos o terminal que nossa equipe usa para acompanhar mercados, testar hipóteses e avaliar riscos. As perguntas que surgem na gestão orientam o que construímos e o que melhoramos.
+
+Chamamos isso de **soberania na gestão**. Mesmo quando os dados vêm de provedores externos, cabe à nossa equipe definir os métodos, conferir as fontes, investigar divergências e assumir a responsabilidade pelas decisões.
+
+O **BlueQuant Community** é uma demonstração pública e gratuita de parte desse trabalho. Compartilhamos ferramentas de análise, testes e documentação para que outras pessoas possam estudar, experimentar e contribuir se quiserem. A versão completa, os dados privados e as integrações internas permanecem na BlueQuant.
+
+## Como trabalhamos
+
+O que acontece quando a escolha de uma data muda o resultado de uma análise? No nosso teste de retorno anual, a Beta 1 ignorava o primeiro pregão. A equipe corrigiu o cálculo para usar o último fechamento do ano anterior. Quando essa referência falta, a versão em validação indica que o dado está indisponível.
+
+[Veja como investigamos o problema](docs/market-data.md) · [Examine os testes](tests/market-data.cjs) · [Como participar](#como-participar)
 
 ## Como a Annie testa uma carteira virtual
 
@@ -40,16 +52,18 @@ Este estudo faz parte do terminal interno da BlueQuant. A versão Community disp
 
 ## Downloads
 
-**Versão 1.3.0 · Beta 1 · Interface em português** · [English](#english)
+**Versão 1.3.0 · Beta 1 · Interface em português**
 
 | Sistema | Aplicativo | Integridade | Instalação |
 | --- | --- | --- | --- |
 | macOS 14 ou posterior · Apple Silicon | [**Baixar DMG · 8,4 MiB**](https://github.com/thayroncarlessi/bluequant-community/releases/download/v1.3.0-macos-beta.1/BlueQuant-Community-1.3.0-macOS-arm64-beta.1.dmg) | [SHA-256](https://github.com/thayroncarlessi/bluequant-community/releases/download/v1.3.0-macos-beta.1/BlueQuant-Community-1.3.0-macOS-arm64-beta.1.dmg.sha256) | [Guia para Mac](#macos) |
 | Windows 11 · x64 | [**Baixar ZIP · 187 MiB**](https://github.com/thayroncarlessi/bluequant-community/releases/download/v1.3.0-windows-beta.1/BlueQuant-Community-1.3.0-Windows-x64-teste.zip) | [SHA-256](https://github.com/thayroncarlessi/bluequant-community/releases/download/v1.3.0-windows-beta.1/BlueQuant-Community-1.3.0-Windows-x64-teste.zip.sha256) | [Guia para Windows](#windows) |
 
-Escolha o DMG ou ZIP da tabela. Os arquivos **Source code** gerados pelo GitHub contêm a documentação deste repositório. O modelo de IA é opcional e vem em um download separado.
+Escolha o DMG ou ZIP da tabela. Os arquivos **Source code** gerados pelo GitHub contêm os arquivos deste repositório. O modelo de IA é opcional e vem em um download separado.
 
 [Notas para Mac](https://github.com/thayroncarlessi/bluequant-community/releases/tag/v1.3.0-macos-beta.1) · [Notas para Windows](https://github.com/thayroncarlessi/bluequant-community/releases/tag/v1.3.0-windows-beta.1) · [Relatar um problema](https://github.com/thayroncarlessi/bluequant-community/issues/new)
+
+As correções em validação ainda não fazem parte dos downloads da Beta 1.
 
 ## Como testar
 
@@ -98,7 +112,9 @@ Abaixo de 8 GB, a IA fica desativada. Reserve até 6,1 GB livres para o modelo e
 
 A IA também libera a memória após cinco minutos de inatividade. Depois do download, a inferência funciona offline. Cotações, notícias e séries econômicas consultam provedores externos que podem receber símbolos e termos de pesquisa. No Windows, a pesquisa opcional no chat envia até 240 caracteres da pergunta ao Google Notícias. Evite dados confidenciais. Confira as datas e os cálculos antes de usar os resultados.
 
-## Contribua com os testes
+## Como participar
+
+Se quiser contribuir, proponha uma melhoria em [Issues](https://github.com/thayroncarlessi/bluequant-community/issues) ou abra um pull request com um novo caso de teste ou uma melhoria na documentação. Para discutir um cálculo, inclua uma série curta de dados fictícios e o resultado esperado.
 
 No Mac, verificamos a integridade do pacote e a inicialização do executável em Apple Silicon. A autorização de abertura em outros Macs depende das políticas locais. Testamos o executável Windows x64 via Wine. A validação em Windows nativo e GPUs Vulkan continua em aberto.
 
@@ -106,13 +122,19 @@ Ao [abrir uma issue](https://github.com/thayroncarlessi/bluequant-community/issu
 
 ## English
 
-**BlueQuant Community is a public demo of selected features from the terminal BlueQuant uses internally.** The full terminal, private data and internal integrations remain with BlueQuant.
+**BlueQuant builds its own research tools to support investment decisions.** Our team uses the terminal to monitor markets, test hypotheses and assess risk. The questions we encounter in portfolio management guide its development.
+
+For us, independence means choosing our methods, checking external data, investigating discrepancies and taking responsibility for our decisions.
+
+**BlueQuant Community** is a free public demonstration of selected features. We share tools, tests and documentation so others can learn from our work. The full terminal, private data and internal integrations stay with BlueQuant.
+
+[Explore a real calculation issue and the regression tests](docs/market-data.md#english). Contributions are optional. You can [suggest an improvement](https://github.com/thayroncarlessi/bluequant-community/issues) or submit a pull request with new test cases or documentation.
 
 [Annie’s research workflow](#como-a-annie-testa-uma-carteira-virtual) shows how we record forecasts, compare virtual portfolios with and without an independent risk review, and learn from mistakes. This study runs in BlueQuant’s internal terminal and is outside the scope of the Community beta.
 
 [**Download macOS beta**](https://github.com/thayroncarlessi/bluequant-community/releases/download/v1.3.0-macos-beta.1/BlueQuant-Community-1.3.0-macOS-arm64-beta.1.dmg) · [Mac SHA-256](https://github.com/thayroncarlessi/bluequant-community/releases/download/v1.3.0-macos-beta.1/BlueQuant-Community-1.3.0-macOS-arm64-beta.1.dmg.sha256) · [**Download Windows beta**](https://github.com/thayroncarlessi/bluequant-community/releases/download/v1.3.0-windows-beta.1/BlueQuant-Community-1.3.0-Windows-x64-teste.zip) · [Windows SHA-256](https://github.com/thayroncarlessi/bluequant-community/releases/download/v1.3.0-windows-beta.1/BlueQuant-Community-1.3.0-Windows-x64-teste.zip.sha256) · [Report a problem](https://github.com/thayroncarlessi/bluequant-community/issues/new)
 
-The interface is in Brazilian Portuguese. Verify the checksum before installing.
+The downloads above are still Beta 1. The interface is in Brazilian Portuguese. Verify the checksum before installing.
 
 - **Mac** — Requires Apple Silicon and macOS 14 or later. Open the DMG, drag BlueQuant Community to Applications, eject the disk image and launch the app from Applications. This beta is locally signed and has no Apple notarization. If the only warning concerns an unidentified developer, verify the source and consult [Apple’s guidance](https://support.apple.com/en-us/102445). Stop if the checksum differs or macOS reports malware or damage.
 - **Windows** — Extract the full ZIP on Windows 11 x64 and run **BlueQuant Community.exe**. This unsigned beta was tested under Wine. Native Windows and Vulkan testing is pending.
