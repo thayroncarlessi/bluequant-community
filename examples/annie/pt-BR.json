@@ -1,0 +1,26 @@
+{
+  "interactionModel": {
+    "languageModel": {
+      "invocationName": "laboratório de mercado",
+      "intents": [
+        {
+          "name": "ReturnIntent",
+          "samples": ["qual foi o retorno", "calcule o retorno do exemplo", "retorno do exemplo"]
+        },
+        {
+          "name": "CompareIntent",
+          "samples": ["compare com o terminal", "comparar com o terminal", "qual foi a diferença"]
+        },
+        {
+          "name": "ShareIntent",
+          "samples": ["envie o exemplo para o telegram", "mande o resultado para o telegram"]
+        },
+        {"name": "AMAZON.HelpIntent", "samples": []},
+        {"name": "AMAZON.CancelIntent", "samples": []},
+        {"name": "AMAZON.StopIntent", "samples": []},
+        {"name": "AMAZON.FallbackIntent", "samples": []}
+      ],
+      "types": []
+    }
+  }
+}
